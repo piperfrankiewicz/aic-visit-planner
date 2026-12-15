@@ -125,7 +125,3 @@ Things to know about the free tier ([Render docs](https://render.com/docs/free))
   widget, and the floor-map visual. The web version replaces the notebook widgets and matplotlib
   map with Flask forms and Bootstrap.
 - AI was also used in the web conversion and testing generation process.
-
-## License
-
-[MIT](LICENSE)
