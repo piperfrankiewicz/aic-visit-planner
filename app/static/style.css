@@ -1,3 +1,146 @@
-/* Small additions on top of Bootstrap. */
+/* Style inspired by AIC's actual website */
+
+:root {
+  --aic-black: #111111;
+  --aic-red: #c8102e;
+  --aic-grey: #f4f4f2;
+  --aic-line: #d9d9d6;
+
+  /* Re-point Bootstrap's own colors so every .btn-primary, link, and badge follows the theme. */
+  --bs-primary: #111111;
+  --bs-primary-rgb: 17, 17, 17;
+  --bs-danger: #c8102e;
+  --bs-danger-rgb: 200, 16, 46;
+  --bs-link-color-rgb: 17, 17, 17;
+  --bs-link-hover-color-rgb: 200, 16, 46;
+  --bs-body-color: #111111;
+  --bs-body-bg: #ffffff;
+  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-border-radius: 0;   /* square corners on cards, buttons, inputs, alerts */
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, h5, .h3, .h4, .h5 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.display-title {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--aic-red);
+}
+dt, .form-label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #555;
+}
 .pre-line { white-space: pre-line; }
-.artwork-img { max-height: 300px; width: auto; max-width: 100%; object-fit: contain; }
+
+/* ---------- Header and footer ---------- */
+.site-header {
+  background: var(--aic-black);
+  border-bottom: 4px solid var(--aic-red);
+}
+.site-header .navbar-brand {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.95rem;
+}
+.site-header .nav-link {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.9rem 1rem;
+}
+.site-header .nav-link:hover { color: #fff; box-shadow: inset 0 -3px 0 var(--aic-red); }
+.site-footer {
+  background: var(--aic-black);
+  color: #bdbdbd;
+  font-size: 0.8rem;
+}
+.site-footer a { color: #fff; }
+
+/* ---------- Hero (home page) ---------- */
+.hero {
+  padding: 3rem 0 2.5rem;
+  border-bottom: 1px solid var(--aic-line);
+}
+.hero .lead { max-width: 36rem; color: #444; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+}
+.btn-primary {
+  --bs-btn-bg: var(--aic-black);
+  --bs-btn-border-color: var(--aic-black);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--aic-red);
+  --bs-btn-hover-border-color: var(--aic-red);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--aic-red);
+  --bs-btn-active-border-color: var(--aic-red);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--aic-black);
+  --bs-btn-border-color: var(--aic-black);
+  --bs-btn-hover-bg: var(--aic-black);
+  --bs-btn-hover-border-color: var(--aic-black);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--aic-black);
+  --bs-btn-active-border-color: var(--aic-black);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid var(--aic-line);
+  border-top: 3px solid var(--aic-black);
+}
+.card.shadow-sm { box-shadow: none !important; }   /* flat, like a printed label */
+.card-header {
+  background: var(--aic-black);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+}
+.artwork-img {
+  max-height: 300px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  background: var(--aic-grey);
+  padding: 0.5rem;
+}
+
+/* ---------- Forms ---------- */
+.form-control, .form-select { border-color: var(--aic-black); }
+.form-control:focus, .form-select:focus {
+  border-color: var(--aic-red);
+  box-shadow: 0 0 0 0.2rem rgba(200, 16, 46, 0.15);
+}
+.form-check-input:checked { background-color: var(--aic-black); border-color: var(--aic-black); }
+.form-range::-webkit-slider-thumb { background: var(--aic-red); }
+.form-range::-moz-range-thumb { background: var(--aic-red); }
+
+/* ---------- Itinerary list ---------- */
+.list-group-numbered > .list-group-item::before {
+  font-weight: 700;
+  color: var(--aic-red);
+}
+.list-group-item { border-color: var(--aic-line); }
