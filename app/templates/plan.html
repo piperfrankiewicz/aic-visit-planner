@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Plan my visit | AIC Visit Planner{% endblock %}
+{% block content %}
+  <h1 class="h3">Plan my visit</h1>
+
+  {% if not has_artworks %}
+    <div class="alert alert-secondary">
+      Your list is empty. <a href="{{ url_for('main.index') }}">Add some artworks</a> first.
+    </div>
+  {% else %}
+    <form class="card shadow-sm mb-4 d-print-none" method="get" action="{{ url_for('main.plan') }}">
+      <div class="card-body row g-3 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label" for="start">Starting level</label>
+          <select class="form-select" id="start" name="start">
+            {% for floor in start_floors %}
+              <option value="{{ floor }}" {{ 'selected' if floor == start }}>{{ floor }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="must_see">Must-see titles to visit first <span class="text-muted">(comma-separated)</span></label>
+          <input class="form-control" id="must_see" name="must_see" value="{{ must_see }}">
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-primary w-100" type="submit">Update route</button>
+        </div>
+      </div>
+    </form>
+
+    {% for error in errors %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endfor %}
+
+    {% if itinerary %}
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h4 mb-0">Suggested visit order</h2>
+        <button class="btn btn-outline-secondary btn-sm d-print-none" onclick="window.print()">Print</button>
+      </div>
+
+      {% if itinerary.stops %}
+        <ol class="list-group list-group-numbered mb-4">
+          {% for stop in itinerary.stops %}
+            <li class="list-group-item">
+              {{ stop.title }} &mdash; {{ stop.gallery }} ({{ stop.floor | floor_name }})
+              {% if stop.is_must_see %}<span class="badge text-bg-danger">Must-see</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+
+        <h2 class="h4">Route by floor</h2>
+        {% for floor, stops in itinerary.floors %}
+          <div class="card shadow-sm mb-3">
+            <div class="card-header fw-bold">{{ floor | floor_name }}</div>
+            <div class="card-body d-flex flex-wrap align-items-start gap-3">
+              {% for stop in stops %}
+                <div class="text-center" style="width: 9rem;">
+                  <span class="badge rounded-pill fs-6 text-bg-{{ 'danger' if stop.is_must_see else 'primary' }}">{{ stop.step }}</span>
+                  <div class="small fw-semibold">{{ stop.title | truncate(40) }}</div>
+                  <div class="small text-muted">{{ stop.gallery }}</div>
+                </div>
+                {% if not loop.last %}<div class="align-self-center text-muted" aria-hidden="true">&rarr;</div>{% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="alert alert-warning">None of your artworks are currently on view, so there is no route to draw.</div>
+      {% endif %}
+
+      {% if itinerary.skipped %}
+        <h2 class="h5 mt-4">Not currently on view / no gallery assigned (skip in-gallery)</h2>
+        <ul>
+          {% for stop in itinerary.skipped %}
+            <li>{{ stop.title }} <span class="text-muted">({{ stop.artist | replace('\n', ' ') }})</span></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endblock %}
