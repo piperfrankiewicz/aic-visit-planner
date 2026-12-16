@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="h3 mb-1">Find artworks</h1>
+  <p class="text-muted">
+    Browse a genre or search for specific titles. Everything you add goes into one list
+    (up to {{ max_artworks }} pieces) that you can turn into a visit route.
+    {% if collection_count %}
+      <a href="{{ url_for('main.show_list') }}">View your list ({{ collection_count }}/{{ max_artworks }})</a>
+    {% endif %}
+  </p>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <form class="card h-100 shadow-sm" method="post" action="{{ url_for('main.add_genre') }}">
+        <div class="card-body">
+          <h2 class="h5">Browse by genre</h2>
+          <div class="mb-3">
+            <label class="form-label" for="genre">Genre</label>
+            <select class="form-select" id="genre" name="genre">
+              {% for g in genres %}
+                <option value="{{ g }}" {{ 'selected' if g == 'Impressionism' }}>{{ g }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="count">
+              Max pieces: <output id="count-out">{{ genre_default }}</output>
+            </label>
+            <input type="range" class="form-range" id="count" name="count"
+                   min="{{ genre_min }}" max="{{ genre_max }}" value="{{ genre_default }}"
+                   oninput="document.getElementById('count-out').value = this.value">
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="genre-on-view" name="only_on_view" checked>
+            <label class="form-check-label" for="genre-on-view">Only artworks currently on view</label>
+          </div>
+          <button class="btn btn-primary" type="submit">Add artworks</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="col-md-6">
+      <form class="card h-100 shadow-sm" method="post" action="{{ url_for('main.add_title') }}">
+        <div class="card-body">
+          <h2 class="h5">Search for specific artworks</h2>
+          <div class="mb-3">
+            <label class="form-label" for="title">Artwork title</label>
+            <input class="form-control" id="title" name="title" maxlength="200" required
+                   placeholder="e.g. The Red Armchair">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="artist">Artist name filter <span class="text-muted">(optional)</span></label>
+            <input class="form-control" id="artist" name="artist" maxlength="200">
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="exact-only" name="exact_only">
+            <label class="form-check-label" for="exact-only">Require exact title match</label>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="title-on-view" name="only_on_view">
+            <label class="form-check-label" for="title-on-view">Only artworks currently on view</label>
+          </div>
+          <button class="btn btn-primary" type="submit">Search &amp; add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

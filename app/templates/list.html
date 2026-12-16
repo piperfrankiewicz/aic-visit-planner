@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_artwork_card.html" import artwork_card %}
+{% block title %}My list | AIC Visit Planner{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My list <span class="text-muted fs-6">{{ artworks | length }}/{{ max_artworks }}</span></h1>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-primary" href="{{ url_for('main.index') }}">Add more</a>
+      {% if artworks %}
+        <a class="btn btn-primary" href="{{ url_for('main.plan') }}">Plan my visit</a>
+        <form method="post" action="{{ url_for('main.clear_list') }}">
+          <button class="btn btn-outline-danger" type="submit">Clear list</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if not artworks %}
+    <div class="alert alert-secondary">
+      Your list is empty. <a href="{{ url_for('main.index') }}">Find some artworks</a> to get started.
+    </div>
+  {% endif %}
+
+  <div class="vstack gap-3">
+    {% for item in artworks %}{{ artwork_card(item, show_remove=True) }}{% endfor %}
+  </div>
+{% endblock %}

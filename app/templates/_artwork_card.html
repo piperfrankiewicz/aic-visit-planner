@@ -1,0 +1,41 @@
+{# Macro: one artwork. Pass show_remove=True on the list page. #}
+{% macro artwork_card(item, show_remove=False) %}
+  {% set image_url = item.image_id | iiif_url %}
+  {% set description = item.description | clean_html %}
+  <div class="card shadow-sm h-100">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4 text-center">
+          {% if image_url %}
+            <img src="{{ image_url }}" class="artwork-img rounded" loading="lazy"
+                 alt="{{ item.title }} by {{ (item.artist_display or 'unknown artist').split('\n')[0] }}">
+          {% else %}
+            <div class="text-muted small py-4">No image available.</div>
+          {% endif %}
+        </div>
+        <div class="col-md-8">
+          <h2 class="h5">{{ item.title }}</h2>
+          <dl class="row small mb-2">
+            <dt class="col-sm-3">Artist</dt>
+            <dd class="col-sm-9 pre-line">{{ item.artist_display or 'Unknown' }}</dd>
+            <dt class="col-sm-3">Date</dt>
+            <dd class="col-sm-9">{{ item.date_display or 'Unknown' }}</dd>
+            <dt class="col-sm-3">Style/Genre</dt>
+            <dd class="col-sm-9">{{ item.style_title or 'Not specified' }}</dd>
+            <dt class="col-sm-3">Gallery</dt>
+            <dd class="col-sm-9">{{ item.gallery_title or 'Not assigned' }}
+              {% if item.is_on_view %}<span class="badge text-bg-success">On view</span>
+              {% else %}<span class="badge text-bg-secondary">Not on view</span>{% endif %}
+            </dd>
+          </dl>
+          <p class="small pre-line mb-2">{{ description or 'No description available.' }}</p>
+          {% if show_remove %}
+            <form method="post" action="{{ url_for('main.remove_artwork', artwork_id=item.id) }}" class="d-print-none">
+              <button class="btn btn-sm btn-outline-danger" type="submit">Remove</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endmacro %}
