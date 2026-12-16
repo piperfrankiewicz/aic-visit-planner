@@ -1,13 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
-  <h1 class="h3 mb-1">Find artworks</h1>
-  <p class="text-muted">
-    Browse a genre or search for specific titles. Everything you add goes into one list
-    (up to {{ max_artworks }} pieces) that you can turn into a visit route.
+    <section class="hero mb-5">
+    <p class="eyebrow mb-2">Art Institute of Chicago</p>
+    <h1 class="display-title mb-3">Plan your day with the art.</h1>
+    <p class="lead mb-4">
+      Build a shortlist of artworks, then get a floor-by-floor route that starts with your must-sees.
+    </p>
     {% if collection_count %}
-      <a href="{{ url_for('main.show_list') }}">View your list ({{ collection_count }}/{{ max_artworks }})</a>
+      <a class="btn btn-primary" href="{{ url_for('main.show_list') }}">View your list ({{ collection_count }}/{{ max_artworks }})</a>
     {% endif %}
-  </p>
+  </section>
 
   <div class="row g-4">
     <div class="col-md-6">
