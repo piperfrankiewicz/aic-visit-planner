@@ -8,7 +8,7 @@ from app.itinerary import floor_display_name
 
 def create_app(test_config=None):
     """Application factory. Pass `test_config` in tests to skip env loading."""
-    load_dotenv()  # reads .env for local development; harmless on Render
+    load_dotenv()  # reads .env for local development
     app = Flask(__name__)
     app.config.update(test_config if test_config is not None else load_settings())
 

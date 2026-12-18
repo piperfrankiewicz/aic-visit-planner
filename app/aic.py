@@ -26,8 +26,8 @@ DEFAULT_USER_AGENT = "AIC Visit Planner (class project)"
 REQUEST_TIMEOUT = 15            # seconds
 FLOOR_CACHE_SECONDS = 24 * 60 * 60
 
-# Gallery -> floor lookups rarely change, so we keep one copy per process.
-# On Render's free tier this resets after every spin-down (that is fine).
+# Floor lookups rarely change, so we keep one copy per process.
+# On Render's free tier this resets after every spin-down.
 _floor_cache = {"data": None, "fetched_at": 0.0}
 
 
@@ -55,7 +55,7 @@ def _slim(artwork):
     return {field: artwork.get(field) for field in FIELDS}
 
 
-# --- Artwork lookups --------------------------------------------------------
+# Artwork lookups
 def search_by_title(title_query, limit=100):
     """Full-text search; returns up to `limit` artworks that have a title.
 
@@ -99,7 +99,7 @@ def get_artworks_by_ids(artwork_ids):
     return [by_id[i] for i in artwork_ids if i in by_id]
 
 
-# --- Gallery floors ---------------------------------------------------------
+# Gallery floors
 def clear_floor_cache():
     """Forget cached gallery data (used by tests)."""
     _floor_cache["data"] = None
@@ -140,7 +140,7 @@ def fetch_gallery_floors():
     return _floor_cache["data"]
 
 
-# --- Display helpers --------------------------------------------------------
+# Display helpers
 def clean_html(text):
     """Strip HTML tags and decode entities from an AIC description.
 

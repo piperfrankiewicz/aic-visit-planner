@@ -1,11 +1,11 @@
 import os
 
-# --- Limits carried over from the notebook ---------------------------------
+# Limits carried over from Colab class notebook 
 MAX_ARTWORKS = 100          # AIC API returns at most 100 records per request
 GENRE_MIN_RESULTS = 1
 GENRE_MAX_RESULTS = 25      # notebook slider: min=1, max=25
 GENRE_DEFAULT_RESULTS = 5
-MAX_QUERY_LENGTH = 200      # not in the notebook; guards against absurd input
+MAX_QUERY_LENGTH = 200      # guards against very large input
 
 GENRES = [
     "Gothic",

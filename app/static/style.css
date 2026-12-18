@@ -6,7 +6,7 @@
   --aic-grey: #f4f4f2;
   --aic-line: #d9d9d6;
 
-  /* Re-point Bootstrap's own colors so every .btn-primary, link, and badge follows the theme. */
+  /* New colors so everything follows the theme */
   --bs-primary: #111111;
   --bs-primary-rgb: 17, 17, 17;
   --bs-danger: #c8102e;
@@ -19,7 +19,7 @@
   --bs-border-radius: 0;   /* square corners on cards, buttons, inputs, alerts */
 }
 
-/* ---------- Typography ---------- */
+/* Fonts */
 h1, h2, h3, h4, h5, .h3, .h4, .h5 {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   font-weight: 700;
@@ -45,7 +45,7 @@ dt, .form-label {
 }
 .pre-line { white-space: pre-line; }
 
-/* ---------- Header and footer ---------- */
+/* Header and footer */
 .site-header {
   background: var(--aic-black);
   border-bottom: 4px solid var(--aic-red);
@@ -71,14 +71,14 @@ dt, .form-label {
 }
 .site-footer a { color: #fff; }
 
-/* ---------- Hero (home page) ---------- */
+/* Home page */
 .hero {
   padding: 3rem 0 2.5rem;
   border-bottom: 1px solid var(--aic-line);
 }
 .hero .lead { max-width: 36rem; color: #444; }
 
-/* ---------- Buttons ---------- */
+/* Buttons */
 .btn {
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -106,7 +106,7 @@ dt, .form-label {
   --bs-btn-active-border-color: var(--aic-black);
 }
 
-/* ---------- Cards ---------- */
+/* Cards */
 .card {
   border: 1px solid var(--aic-line);
   border-top: 3px solid var(--aic-black);
@@ -128,7 +128,7 @@ dt, .form-label {
   padding: 0.5rem;
 }
 
-/* ---------- Forms ---------- */
+/* Forms */
 .form-control, .form-select { border-color: var(--aic-black); }
 .form-control:focus, .form-select:focus {
   border-color: var(--aic-red);
@@ -138,7 +138,7 @@ dt, .form-label {
 .form-range::-webkit-slider-thumb { background: var(--aic-red); }
 .form-range::-moz-range-thumb { background: var(--aic-red); }
 
-/* ---------- Itinerary list ---------- */
+/* Itinerary list */
 .list-group-numbered > .list-group-item::before {
   font-weight: 700;
   color: var(--aic-red);

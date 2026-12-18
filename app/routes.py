@@ -16,7 +16,7 @@ from app.itinerary import build_itinerary, find_unmatched_terms, parse_must_see
 bp = Blueprint("main", __name__)
 
 
-# --- Helpers ----------------------------------------------------------------
+# Helpers
 def _saved_ids():
     return list(session.get("artwork_ids", []))
 
@@ -44,7 +44,7 @@ def _back_to_index(message):
     return redirect(url_for("main.index"))
 
 
-# --- Pages ------------------------------------------------------------------
+# Pages
 @bp.get("/")
 def index():
     return render_template(

@@ -121,7 +121,6 @@ Things to know about the free tier ([Render docs](https://render.com/docs/free))
 
 - Artwork data and images: [Art Institute of Chicago API](https://api.artic.edu/docs/).
 - Carried over from the original notebook: image display code was adapted from past OPAN 3243
-  assignments; AI was used to work out HTML cleanup of AIC descriptions, the genre dropdown
-  widget, and the floor-map visual. The web version replaces the notebook widgets and matplotlib
-  map with Flask forms and Bootstrap.
-- AI was also used in the web conversion and testing generation process.
+  assignments; AI was used to conduct HTML cleanup of AIC descriptions and develop the genre dropdown
+  widget and the floor-map visual. The web version replaces the notebook widgets and matplotlib
+  map with Flask forms and Bootstrap.  AI was also used to format the website in a similar style of AIC's website to provide consistency.
