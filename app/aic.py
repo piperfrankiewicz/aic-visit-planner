@@ -152,7 +152,7 @@ def clean_html(text):
     return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
 
 
-def build_iiif_url(image_id, width=843):
+def build_iiif_url(image_id, width=600):
     """Return the IIIF image URL for an artwork, or None if it has no image."""
     if not image_id:
         return None

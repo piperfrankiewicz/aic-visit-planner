@@ -8,7 +8,8 @@
         <div class="col-md-4 text-center">
           {% if image_url %}
             <img src="{{ image_url }}" class="artwork-img rounded" loading="lazy"
-                 alt="{{ item.title }} by {{ (item.artist_display or 'unknown artist').split('\n')[0] }}">
+                  referrerpolicy="no-referrer"
+                  alt="{{ item.title }} by {{ (item.artist_display or 'unknown artist').split('\n')[0] }}">
           {% else %}
             <div class="text-muted small py-4">No image available.</div>
           {% endif %}
