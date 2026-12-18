@@ -1,4 +1,16 @@
-from flask import Blueprint, flash, redirect, render_template, request, session, url_for
+import re
+
+from flask import (
+    Blueprint,
+    Response,
+    abort,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
 
 from app import aic
 from app.collection import filter_title_matches, merge_into_collection
@@ -14,6 +26,8 @@ from app.config import (
 from app.itinerary import build_itinerary, find_unmatched_terms, parse_must_see
 
 bp = Blueprint("main", __name__)
+
+_IMAGE_ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 
 
 # Helpers
@@ -112,6 +126,24 @@ def clear_list():
     session["artwork_ids"] = []
     flash("Your list has been cleared.", "info")
     return redirect(url_for("main.show_list"))
+
+
+@bp.get("/image/<image_id>")
+def proxy_image(image_id):
+    """Serve AIC IIIF images from the same origin to avoid browser blocks."""
+    if not _IMAGE_ID_RE.match(image_id):
+        abort(404)
+    try:
+        fetched = aic.fetch_iiif_image(image_id, width=600)
+    except aic.AICError:
+        abort(502)
+    if not fetched:
+        abort(404)
+
+    data, content_type = fetched
+    response = Response(data, content_type=content_type)
+    response.headers["Cache-Control"] = "public, max-age=86400"
+    return response
 
 
 @bp.get("/plan")
