@@ -35,11 +35,16 @@ class AICError(Exception):
     """Raised when the AIC API cannot be reached or returns bad data."""
 
 
+def _aic_headers():
+    """Return the User-Agent header expected by the AIC API and IIIF server."""
+    return {"AIC-User-Agent": os.environ.get("AIC_USER_AGENT", DEFAULT_USER_AGENT)}
+
+
 def _request(method, url, **kwargs):
     """Send a request to the AIC API and return the decoded JSON body."""
     # AIC asks developers to identify themselves; the value comes from .env
     # so personal contact info never lives in source control.
-    headers = {"AIC-User-Agent": os.environ.get("AIC_USER_AGENT", DEFAULT_USER_AGENT)}
+    headers = _aic_headers()
     try:
         response = requests.request(
             method, url, headers=headers, timeout=REQUEST_TIMEOUT, **kwargs
@@ -157,3 +162,20 @@ def build_iiif_url(image_id, width=843):
     if not image_id:
         return None
     return IIIF_URL.format(image_id=image_id, width=width)
+
+
+def fetch_iiif_image(image_id, width=600):
+    """Fetch raw IIIF image bytes and content-type for Flask proxy routes."""
+    url = build_iiif_url(image_id, width=width)
+    if not url:
+        return None
+    try:
+        response = requests.get(
+            url, headers=_aic_headers(), timeout=REQUEST_TIMEOUT
+        )
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        raise AICError(f"AIC IIIF image request failed: {exc}") from exc
+
+    content_type = response.headers.get("Content-Type", "image/jpeg")
+    return response.content, content_type
